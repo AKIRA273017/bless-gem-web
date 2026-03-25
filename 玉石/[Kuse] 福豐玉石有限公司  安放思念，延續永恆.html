@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>福豐玉石有限公司 | 安放思念，延續永恆</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --color-dark-black: #0a0a0a;
+            --color-dark-green: #1a3a2e;
+            --color-dark-blue: #1a2332;
+            --color-dark-brown: #2c1810;
+            --color-cream: #f5f3ed;
+            --color-gray: #4a4a4a;
+            --color-gold: #b8956a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background: var(--color-cream);
+            color: var(--color-dark-black);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .section {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.4), rgba(10,10,10,0.7));
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.6);
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--color-cream);
+            z-index: 2;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-bottom: 2rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            margin-bottom: 4rem;
+            opacity: 0.95;
+        }
+
+        .hero-taglines {
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            opacity: 0.7;
+            margin-top: 3rem;
+            line-height: 2.5;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .cta-btn {
+            padding: 1.2rem 3.5rem;
+            font-size: 1.1rem;
+            letter-spacing: 0.2em;
+            border: 2px solid var(--color-cream);
+            background: transparent;
+            color: var(--color-cream);
+            cursor: pointer;
+            transition: all 0.5s ease;
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 400;
+        }
+
+        .cta-btn:hover {
+            background: var(--color-cream);
+            color: var(--color-dark-black);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(245,243,237,0.3);
+        }
+
+        .cta-btn.primary {
+            background: var(--color-gold);
+            border-color: var(--color-gold);
+            color: var(--color-cream);
+        }
+
+        .cta-btn.primary:hover {
+            background: transparent;
+            border-color: var(--color-cream);
+            color: var(--color-cream);
+        }
+
+        .content-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10rem 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark-green);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-align: center;
+            margin-bottom: 5rem;
+            color: var(--color-gray);
+            opacity: 0.8;
+        }
+
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.3rem;
+            line-height: 2.5;
+            text-align: justify;
+            color: var(--color-dark-black);
+            letter-spacing: 0.08em;
+        }
+
+        .story-content p {
+            margin-bottom: 2.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 4rem;
+            margin-top: 6rem;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid rgba(26,58,46,0.15);
+            transition: all 0.6s ease;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(26,58,46,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark-green);
+        }
+
+        .product-desc {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--color-gray);
+            letter-spacing: 0.08em;
+        }
+
+        .detail-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border: 1px solid rgba(26,58,46,0.1);
+        }
+
+        .custom-service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .service-item {
+            text-align: center;
+            padding: 3rem 2rem;
+            border: 1px solid rgba(184,149,106,0.3);
+            background: white;
+            transition: all 0.5s ease;
+        }
+
+        .service-item:hover {
+            border-color: var(--color-gold);
+            box-shadow: 0 15px 40px rgba(184,149,106,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+            color: var(--color-dark-green);
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 4rem;
+            margin-top: 5rem;
+        }
+
+        .guide-card {
+            background: white;
+            padding: 3rem;
+            border-left: 4px solid var(--color-gold);
+        }
+
+        .guide-card-title {
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+            color: var(--color-dark-green);
+        }
+
+        .guide-list {
+            list-style: none;
+        }
+
+        .guide-list li {
+            font-size: 1.15rem;
+            line-height: 2.2;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark-black);
+            letter-spacing: 0.08em;
+        }
+
+        .guide-list li strong {
+            color: var(--color-gold);
+            font-weight: 500;
+        }
+
+        .trust-section {
+            background: var(--color-dark-green);
+            color: var(--color-cream);
+            padding: 8rem 4rem;
+            margin-top: 8rem;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 5rem;
+            max-width: 1400px;
+            margin: 5rem auto 0;
+        }
+
+        .trust-card {
+            background: rgba(245,243,237,0.05);
+            padding: 3rem;
+            border: 1px solid rgba(245,243,237,0.2);
+        }
+
+        .trust-card-title {
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+            color: var(--color-gold);
+        }
+
+        .testimonial {
+            font-size: 1.15rem;
+            line-height: 2.2;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.08em;
+        }
+
+        .testimonial-author {
+            text-align: right;
+            color: var(--color-gold);
+            font-size: 1.1rem;
+        }
+
+        .trust-list {
+            list-style: none;
+        }
+
+        .trust-list li {
+            font-size: 1.15rem;
+            line-height: 2.2;
+            margin-bottom: 1.2rem;
+            padding-left: 1.5rem;
+            position: relative;
+            letter-spacing: 0.08em;
+        }
+
+        .trust-list li::before {
+            content: `✓`;
+            position: absolute;
+            left: 0;
+            color: var(--color-gold);
+            font-weight: bold;
+        }
+
+        .contact-section {
+            background: var(--color-cream);
+            padding: 10rem 4rem;
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 800px;
+            margin: 5rem auto;
+        }
+
+        .contact-phone {
+            font-size: 3rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: var(--color-gold);
+            margin: 3rem 0;
+        }
+
+        .contact-line {
+            font-size: 1.5rem;
+            letter-spacing: 0.15em;
+            margin: 2rem 0;
+            color: var(--color-dark-green);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 4rem auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.8rem;
+            color: var(--color-dark-green);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: 1px solid rgba(26,58,46,0.3);
+            background: white;
+            font-family: 'Noto Sans TC', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-gold);
+            box-shadow: 0 0 0 3px rgba(184,149,106,0.1);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1.3rem;
+            letter-spacing: 0.2em;
+            background: var(--color-gold);
+            color: var(--color-cream);
+            border: none;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            font-family: 'Noto Serif TC', serif;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--color-dark-green);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(26,58,46,0.3);
+        }
+
+        .contact-note {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--color-gray);
+            margin-top: 3rem;
+            letter-spacing: 0.08em;
+        }
+
+        .kuse-branding {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--color-dark-black);
+            color: var(--color-cream);
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+
+        .kuse-branding a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--color-cream);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .kuse-branding a:hover {
+            color: var(--color-gold);
+            cursor: pointer;
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .kuse-branding a:hover svg {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 6rem 2rem;
+            }
+
+            .product-grid,
+            .guide-grid,
+            .trust-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-images {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-phone {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero-section">
+        <img src="https://api.kuse.ai/api/folder/v1/file/5ada44428c7eb13c2d42dbb168a761e3c6ceade73d1ac40ce09a131067484694_2481454.jpeg" alt="福豐玉石背景" class="hero-bg">
+        <div class="hero-content">
+            <h1 class="hero-title">安放思念，延續永恆</h1>
+            <p class="hero-subtitle">福豐玉石｜專注高品質骨灰罈與生命禮儀</p>
+            <div class="cta-buttons">
+                <button class="cta-btn primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">立即諮詢</button>
+                <button class="cta-btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">了解產品</button>
+            </div>
+            <div class="hero-taglines">
+                一器承載，一世思念<br>
+                以玉為器，守護摯愛
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section section" id="story">
+        <h2 class="section-title">承載思念的工藝</h2>
+        <div class="story-content">
+            <p>三十年來，福豐玉石始終相信：每一件骨灰罈，都不僅是器物，更是對生命的尊重與延續。</p>
+            <p>我們選用天然玉石，經由資深工藝師手工雕琢，將東方文化中對玉的崇敬，融入每一道紋理、每一次拋光。這不是製造，而是一場對逝者的莊重致敬。</p>
+            <p>我們不追求產量，只專注於讓每一份思念，都能找到最合適的安放之所。</p>
+        </div>
+    </section>
+
+<section class="content-section section" id="products">
+    <h2 class="section-title">精心之選</h2>
+    <p class="section-subtitle">每一件作品，都是對永恆的承諾</p>
+    
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="合金.png" alt="合金系列" class="product-image">
+            <div class="product-info">
+                <h3 class="product-title">合金系列</h3>
+                <p class="product-desc">
+                    <strong>代表：鋅合金三合一、加大鋅合金搪瓷</strong><br>
+                    強調卓越的耐用度與防護性能，性價比極高，為珍貴記憶提供最穩固的守護。
+                </p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="藝術.png" alt="藝術系列" class="product-image">
+            <div class="product-info">
+                <h3 class="product-title">藝術系列</h3>
+                <p class="product-desc">
+                    <strong>代表：琉璃三合一、琉璃搪瓷</strong><br>
+                    結合琉璃工藝的溫潤質感與藝術美感，呈現如玉般的剔透視覺，彰顯生命的燦爛。
+                </p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="裝飾.png" alt="裝飾系列" class="product-image">
+            <div class="product-info">
+                <h3 class="product-title">裝飾系列</h3>
+                <p class="product-desc">
+                    <strong>代表：九品蓮花、十字百荷</strong><br>
+                    以特殊圖騰與浮雕工藝設計，蘊含深厚文化象徵，傳遞最誠摯的追思與祝福。
+                </p>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="三.png" alt="全方位功能" class="product-image">
+            <div class="product-info">
+                <h3 class="product-title">全方位功能系列</h3>
+                <p class="product-desc">
+                    <strong>代表：加大尊爵心經專利 + 唸佛機</strong><br>
+                    結合高端專利技術、神聖經文與聲光唸佛功能，提供身心靈全方位的安穩力量。
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="content-section section" id="custom">
+    <h2 class="section-title">為摯愛打造專屬的安息之所</h2>
+    <p class="section-subtitle">每一個名字，都值得被永恆銘記。我們結合專利技術與專業雕刻，讓思念化為永恆的守護。</p>
+    
+    <div class="custom-service-grid">
+        <div class="service-item">
+            <div class="service-icon">✍</div>
+            <h3 class="service-title">姓名與生卒年雕刻</h3>
+            <p class="product-desc">提供多種字體選擇，由專業職人精細刻製，確保文字永久清晰。</p>
+        </div>
+
+        <div class="service-item">
+            <div class="service-icon">🛡️</div>
+            <h3 class="service-title">專利三合一防護</h3>
+            <p class="product-desc">業界領先專利內膽，具備防潮、防火、防震功能，給予最穩固的環境。</p>
+        </div>
+
+        <div class="service-item">
+            <div class="service-icon">❀</div>
+            <h3 class="service-title">傳統紋飾與宗教符號</h3>
+            <p class="product-desc">蓮花、祥雲或各類宗教專屬符號，依信仰需求精準呈現莊嚴美感。</p>
+        </div>
+
+        <div class="service-item">
+            <div class="service-icon">🎵</div>
+            <h3 class="service-title">內嵌式電子唸佛機</h3>
+            <p class="product-desc">專利整合設計，可循環播放佛號、經文或詩歌，以音聲傳遞永恆祝福。</p>
+        </div>
+
+        <div class="service-item">
+            <div class="service-icon">💎</div>
+            <h3 class="service-title">頂級工藝材質選配</h3>
+            <p class="product-desc">嚴選天然玉石、琉璃、陶瓷及新型搪瓷，打造獨一無二的專屬質感。</p>
+        </div>
+
+        <div class="service-item">
+            <div class="service-icon">◈</div>
+            <h3 class="service-title">一對一專屬設計</h3>
+            <p class="product-desc">專業團隊協助構思，從材質挑選到細節雕刻，提供最貼心的諮詢服務。</p>
+        </div>
+    </div>
+</section>
+
+    <section class="content-section section" id="guide">
+        <h2 class="section-title">如何選擇合適的骨灰罈</h2>
+        
+        <div class="guide-grid">
+            <div class="guide-card">
+                <h3 class="guide-card-title">材質選擇</h3>
+                <ul class="guide-list">
+                    <li><strong>玉石：</strong>象徵高貴、永恆，適合重視傳統文化者</li>
+                    <li><strong>陶瓷：</strong>溫潤、親和，適合各種宗教信仰</li>
+                    <li><strong>金屬：</strong>現代、耐久，適合簡約風格</li>
+                </ul>
+            </div>
+
+            <div class="guide-card">
+                <h3 class="guide-card-title">宗教考量</h3>
+                <ul class="guide-list">
+                    <li><strong>佛教：</strong>建議選擇蓮花、佛像圖案</li>
+                    <li><strong>道教：</strong>適合八卦、雲紋設計</li>
+                    <li><strong>基督教：</strong>十字架、天使元素</li>
+                    <li><strong>無宗教：</strong>簡約或自然紋理</li>
+                </ul>
+            </div>
+
+            <div class="guide-card">
+                <h3 class="guide-card-title">尺寸與擺放</h3>
+                <ul class="guide-list">
+                    <li><strong>標準尺寸：</strong>適合靈骨塔安放</li>
+                    <li><strong>小型尺寸：</strong>適合家中供奉</li>
+                    <li><strong>客製化：</strong>可依特殊需求訂製</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-section section">
+        <h2 class="section-title" style="color: var(--color-cream);">值得信賴的選擇</h2>
+        
+        <div class="trust-grid">
+            <div class="trust-card">
+                <h3 class="trust-card-title">客戶見證</h3>
+                <p class="testimonial">「感謝福豐玉石團隊的細心協助，讓我為母親找到了最合適的安息之所。玉石的溫潤質感，讓我每次看到都感到安心。」</p>
+                <p class="testimonial-author">—— 凃先生</p>
+            </div>
+
+            <div class="trust-card">
+                <h3 class="trust-card-title">材質保障</h3>
+                <ul class="trust-list">
+                    <li>通過國家級安全檢驗，確保無毒、無異味</li>
+                    <li>經多道精密工序處理，抗潮耐摔不易變形</li>
+                    <li>全程專業職人監製，嚴格控管每一道細節</li>
+                </ul>
+            </div>
+
+           <div class="trust-card">
+    <h3 class="trust-card-title">實體門市</h3>
+    <p style="font-size: 1.15rem; line-height: 2.2; letter-spacing: 0.08em; margin-bottom: 1.5rem;">歡迎親臨門市，感受每件作品的質感與溫度</p>
+    <p style="font-size: 1.15rem; line-height: 2.2; letter-spacing: 0.08em; margin-bottom: 0.5rem;"><strong>門市地址：</strong>406臺中市北屯區和順二路47號</p>
+    <p style="font-size: 1.15rem; line-height: 2.2; letter-spacing: 0.08em;"><strong>營業時間：</strong>週一至週日 09:00-18:00</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section section" id="contact">
+        <h2 class="section-title">讓我們協助您做出最好的選擇</h2>
+        
+        <div class="contact-info">
+            <p class="contact-phone">04-24367005</p>
+            <p class="contact-line">LINE官方帳號：@easontu0617</p>
+            
+            <form class="contact-form">
+                <div class="form-group">
+                    <label class="form-label">姓名</label>
+                    <input type="text" class="form-input" placeholder="請輸入您的姓名">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">聯絡電話</label>
+                    <input type="tel" class="form-input" placeholder="請輸入您的聯絡電話">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">諮詢需求</label>
+                    <textarea class="form-input form-textarea" placeholder="請描述您的需求或疑問"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">立即諮詢</button>
+            </form>
+            
+            <p class="contact-note">我們理解這是一個需要時間與考慮的決定。歡迎來電或加LINE，讓專業顧問為您解答所有疑問，陪伴您找到最適合的選擇。</p>
+        </div>
+    </section>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: `0px 0px -100px 0px`
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add(`visible`);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(`.section`).forEach(section => {
+            observer.observe(section);
+        });
+
+        document.querySelector(`.contact-form`).addEventListener(`submit`, (e) => {
+            e.preventDefault();
+            alert(`感謝您的諮詢，我們將盡快與您聯繫。`);
+        });
+
+        window.addEventListener(`scroll`, () => {
+            const scrolled = window.pageYOffset;
+            const heroBackground = document.querySelector(`.hero-bg`);
+            if (heroBackground) {
+                heroBackground.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
